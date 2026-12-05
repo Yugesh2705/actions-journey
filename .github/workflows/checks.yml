@@ -1,0 +1,13 @@
+name: Shared Checks
+
+on:
+  workflow_call:
+
+jobs:
+  shared-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run shared check
+        run: echo "Running shared repository checks..."
