@@ -1,0 +1,26 @@
+name: Notify
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+    secrets:
+      NOTIFY_TOKEN:
+        required: true
+
+jobs:
+  send-notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send notification
+        env:
+          NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+        run: |
+          if [ -n "$NOTIFY_TOKEN" ]; then
+            echo "Notifying deployment to ${{ inputs.environment }}"
+          else
+            echo "Missing NOTIFY_TOKEN"
+            exit 1
+          fi
