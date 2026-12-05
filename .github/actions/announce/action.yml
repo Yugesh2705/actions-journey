@@ -1,0 +1,12 @@
+name: Announce App
+description: Announce which app is being built
+inputs:
+  app-name:
+    description: Name of the application
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Announce build
+      shell: bash
+      run: 'echo "Building app: ${{ inputs.app-name }}"'
